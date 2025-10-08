@@ -29,12 +29,16 @@
                                 <td>{{ course.name }}</td>
                                 <td>{{ course.code }}</td>
                                 <td>
-                                    <a href="{{ url_for('camera_attendance', course_id=course.id) }}" class="btn btn-sm btn-primary me-1">
-                                        <i class="bi bi-camera-video"></i> Camera
+                                    <a href="{{ url_for('camera_attendance', course_id=course.id) }}" class="btn btn-sm btn-primary me-1" title="Camera Attendance">
+                                        <i class="bi bi-camera-video"></i>
                                     </a>
-                                    <a href="{{ url_for('mark_attendance', course_id=course.id) }}" class="btn btn-sm btn-success">
-                                        <i class="bi bi-check-circle"></i> Manual
+                                    <a href="{{ url_for('mark_attendance', course_id=course.id) }}" class="btn btn-sm btn-success me-1" title="Manual Attendance">
+                                        <i class="bi bi-check-circle"></i>
                                     </a>
+                                    <button type="button" class="btn btn-sm btn-danger" title="Delete Course" 
+                                            onclick="confirmDeleteCourse({{ course.id }}, '{{ course.name }}')">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
                                 </td>
                             </tr>
                             {% endfor %}
@@ -54,4 +58,18 @@
         </div>
     </div>
 </div>
+
+<!-- Delete Confirmation Form -->
+<form id="deleteCourseForm" method="POST" style="display: none;">
+</form>
+
+<script>
+function confirmDeleteCourse(courseId, courseName) {
+    if (confirm('Are you sure you want to delete "' + courseName + '"? This will also delete all attendance records for this course.')) {
+        const form = document.getElementById('deleteCourseForm');
+        form.action = '/delete_course/' + courseId;
+        form.submit();
+    }
+}
+</script>
 {% endblock %}

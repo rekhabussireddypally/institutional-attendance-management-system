@@ -165,6 +165,20 @@ def add_course():
     
     return render_template('add_course.html')
 
+@app.route('/delete_course/<int:course_id>', methods=['POST'])
+def delete_course(course_id):
+    course = Course.query.get_or_404(course_id)
+    
+    # Delete associated attendance records
+    Attendance.query.filter_by(course_id=course_id).delete()
+    
+    # Delete course
+    db.session.delete(course)
+    db.session.commit()
+    
+    flash('Course deleted successfully!', 'success')
+    return redirect(url_for('courses'))
+
 @app.route('/attendance')
 def attendance():
     courses = Course.query.all()
